@@ -1,0 +1,123 @@
+package weeeekkyy;
+import java.util.Scanner;
+import java.util.ArrayList;
+
+class Student {
+    int id;
+    String name;
+    int age;
+    String grade;
+
+    Student(int id, String name, int age, String grade) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.grade = grade;
+    }
+
+    void Display() {
+        System.out.println("ID: " + id + "  Name: " + name + "  Age: " + age + "  Grade: " + grade);
+    }
+}
+
+class Studentmanage {
+    public static void main(String[] args) {
+        ArrayList<Student> Students = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("\n-- Student Management System --");
+            System.out.println("1. ADD STUDENT");
+            System.out.println("2. VIEW STUDENTS");
+            System.out.println("3. SEARCH STUDENT");
+            System.out.println("4. DELETE STUDENT");
+            System.out.println("5. EXIT");
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine(); // clear buffer
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter ID: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Age: ");
+                    int age = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Grade: ");
+                    String grade = sc.nextLine();
+
+                    Students.add(new Student(id, name, age, grade));
+                    System.out.println("Student Added Successfully!");
+                    break;
+
+                case 2:
+                    if (Students.isEmpty()) {
+                        System.out.println("No Students Available!");
+                    } else {
+                        System.out.println("\n--- Student List ---");
+                        for (int i = 0; i < Students.size(); i++) {
+                            Student s = Students.get(i);
+                            s.Display();
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter the ID to search: ");
+                    int searchId = sc.nextInt();
+                    sc.nextLine();
+
+                    boolean found = false;
+                    for (int i = 0; i < Students.size(); i++) {
+                        Student s = Students.get(i);
+                        if (s.id == searchId) {
+                            System.out.println("Student Found:");
+                            s.Display();
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        System.out.println("Student with ID " + searchId + " not found.");
+                    }
+                    break;
+
+                case 4:
+                    System.out.print("Enter Student ID to delete: ");
+                    int deleteId = sc.nextInt();
+                    sc.nextLine();
+
+                    Student toRemove = null;
+                    for (int i = 0; i < Students.size(); i++) {
+                        Student s = Students.get(i);
+                        if (s.id == deleteId) {
+                            toRemove = s;
+                            break;
+                        }
+                    }
+
+                    if (toRemove != null) {
+                        Students.remove(toRemove);
+                        System.out.println("Student deleted successfully!");
+                    } else {
+                        System.out.println("Student with ID " + deleteId + " not found.");
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Exit");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid Input! ");
+            }
+        }
+    }
+}
